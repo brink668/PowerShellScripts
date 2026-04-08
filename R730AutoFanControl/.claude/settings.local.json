@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Install-Module ps2exe -Scope CurrentUser -Force\")",
+      "Read(//c/Program Files/Dell/SysMgt/bmc/**)",
+      "Bash(powershell -Command \"Get-ChildItem -Path ''C:\\\\Program Files'',''C:\\\\Program Files \\(x86\\)'' -Recurse -Filter ''ipmitool.exe'' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName\")",
+      "Bash(powershell -Command \"& { [System.Management.Automation.PSParser]::Tokenize\\(\\(Get-Content 'C:\\\\projects\\\\PowerShellScripts\\\\R730AutoFanControl\\\\Set-R730AutoFanSpeed.ps1' -Raw\\), [ref]\\\\$null\\) | Out-Null; Write-Host 'Parse OK' }\")",
+      "Bash(powershell -Command \"Invoke-ps2exe -InputFile 'C:\\\\projects\\\\PowerShellScripts\\\\R730AutoFanControl\\\\Set-R730AutoFanSpeed.ps1' -OutputFile 'C:\\\\projects\\\\PowerShellScripts\\\\R730AutoFanControl\\\\Set-R730AutoFanSpeed.exe' -RequireAdmin -Title 'R730 Auto Fan Control' -Description 'Monitors temps and adjusts Dell R730 fan speed via IPMI' -Version '1.0.0.0'\")",
+      "Bash(powershell.exe -Command \"Get-Command ps2exe -ErrorAction SilentlyContinue\")",
+      "Bash(powershell.exe -Command \"Get-Module -ListAvailable ps2exe\")",
+      "Bash(powershell.exe:*)"
+    ]
+  }
+}
